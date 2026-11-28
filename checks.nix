@@ -19,7 +19,6 @@
   linkFarm,
   runCommand,
   symlinkJoin,
-  testers,
   tmux,
   writeText,
   writeTextDir,
@@ -57,37 +56,43 @@ let
   minimalDoomDir = mkDoomDir { config.default = true; };
   mkDoomTest =
     name: doom: postFailureMessage:
-    testers.testEqualContents {
-      assertion = "doom test ${name}";
-      inherit postFailureMessage;
-      # toFile here seems to trigger a CI failure on macOS: doom-expected has gid nixbld...
-      # May be a race condition: also happened without toFile, see
-      # https://github.com/marienz/nix-doom-emacs-unstraightened/issues/42
-      expected = writeText "doom-expected" "Doom functions";
-      # Runs Doom in tmux, waiting (by polling) until its window disappears.
-      actual =
-        runCommand "interactive"
-          {
-            __structuredAttrs = true;
-            env = {
-              # Read by tests.el.
-              testName = name;
-            };
-            nativeBuildInputs = [
-              doom
-              tmux
-            ];
-          }
-          ''
-            tmux new-session -s doom-testing -d
-            tmux new-window -n doom-window 'doom-emacs -nw'
-            for ((i = 0; i < 100; i++)); do
-              tmux list-windows -a | grep -q doom-window || break
-              sleep .1
-            done
-            tmux kill-session -t doom-testing
-          '';
-    };
+    # Runs Doom in tmux, waiting (by polling) until its window disappears.
+    runCommand "doom-test-${name}"
+      {
+        __structuredAttrs = true;
+        inherit postFailureMessage;
+        env = {
+          # Read by tests.el.
+          testName = name;
+        };
+        nativeBuildInputs = [
+          doom
+          tmux
+        ];
+      }
+      ''
+        tmux new-session -s doom-testing -d
+        tmux new-window -n doom-window 'doom-emacs -nw'
+        for ((i = 0; i < 100; i++)); do
+          tmux list-windows -a | grep -q doom-window || break
+          sleep .1
+        done
+        tmux kill-session -t doom-testing
+
+        if ! [[ -e "$out" ]]; then
+          echo 'no output!'
+          echo
+          echo "$postFailureMessage"
+          exit 1
+        fi
+        output=$(< $out)
+        if [[ $output != "Doom functions" ]]; then
+          echo "Unexpected output: $output"
+          echo
+          echo "$postFailureMessage"
+          exit 1
+        fi
+      '';
   doomTest =
     name: init: doomArgs:
     let
