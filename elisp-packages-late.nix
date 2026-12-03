@@ -215,9 +215,6 @@ let
       hash = "sha256-PAklkvKyiZ04QikbmtLD1tlfcfjeNDNpbDol9OcITGU=";
     });
 
-    # See https://github.com/marienz/nix-doom-emacs-unstraightened/issues/141
-    swift-mode = addPatch esuper.swift-mode ./elisp-patches/0001-Work-around-Emacs-unibyte-multibyte-bug.patch;
-
     nael-lsp = addPatch esuper.nael-lsp ./elisp-patches/nael-mode-lsp-autoload.patch;
     proof-general = addPatch esuper.proof-general ./elisp-patches/proof-general-autoload.patch;
 
