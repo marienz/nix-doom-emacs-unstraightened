@@ -50,15 +50,12 @@
             );
           emacsen =
             # Keep in sync with .github/workflows/cachix.yml
-            (lib.genAttrs (
-              [
-                "emacs"
-                "emacs-nox"
-                "emacs-gtk"
-                "emacs-pgtk"
-              ]
-              ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin "emacs-macport"
-            ) (name: pkgs.${name}))
+            (lib.genAttrs [
+              "emacs"
+              "emacs-nox"
+              "emacs-gtk"
+              "emacs-pgtk"
+            ] (name: pkgs.${name}))
             // {
               emacs-without-nativecomp = pkgs.emacs.overrideAttrs (old: {
                 passthru = old.passthru // {

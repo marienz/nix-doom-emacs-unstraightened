@@ -48,9 +48,6 @@ jobs:
             emacs: emacs-gtk
           - os: macos-latest
             emacs: emacs-pgtk
-        include:
-          - os: macos-latest
-            emacs: emacs-macport
     runs-on: ${{ matrix.os }}
     steps:
       - name: Check out repository
