@@ -55,11 +55,11 @@
         "nixpkgs-stable": []
       },
       "locked": {
-        "lastModified": 1798645756,
-        "narHash": "sha256-GyNM0lpUqXAE/nR4QeEgDadNWY4BVUyfV8yZQJsuH4Y=",
+        "lastModified": 1798732949,
+        "narHash": "sha256-g2sH5aiTQ+24QNQiSZyNDT4DdBiReQEcM40wyc/vxys=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "5c33cd32256d0f1b17c32f5d44f7d6e607d2b15a",
+        "rev": "b355a86b7b051417571e4ed039e66a6d99186f92",
         "type": "github"
       },
       "original": {
